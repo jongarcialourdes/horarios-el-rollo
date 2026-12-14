@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horarios de Hoy - El Rollo Parque Acuático</title>
+    <!-- Carga de Tailwind CSS para un diseño limpio y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente Inter para legibilidad óptima -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(180deg, #0284c7 0%, #0369a1 40%, #0c4a6e 100%);
+            min-height: 100vh;
+        }
+        /* Animación suave de entrada para la gráfica */
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .animate-card {
+            animation: fadeInScale 0.35s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased flex flex-col justify-between p-4 sm:p-6">
+
+    <!-- Contenedor Principal Centrado (Mobile-First) -->
+    <main class="w-full max-w-md mx-auto flex-grow flex flex-col items-center justify-center">
+        
+        <!-- Encabezado Superior -->
+        <header class="text-center mb-4 w-full">
+            <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md text-white px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide shadow-sm mb-2 border border-white/20">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                <span>EL ROLLO PARQUE ACUÁTICO</span>
+            </div>
+            <h1 id="titulo-dia" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight drop-shadow">
+                Horarios de Hoy
+            </h1>
+            <p id="subtitulo-fecha" class="text-sky-100 text-sm font-medium mt-0.5">
+                Cargando programación...
+            </p>
+        </header>
+
+        <!-- Tarjeta de Imagen del Día -->
+        <section class="w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-white/40 animate-card">
+            
+            <!-- Contenedor de Imagen con Aspecto Vertical -->
+            <div class="relative w-full bg-slate-900 flex items-center justify-center overflow-hidden">
+                <img 
+                    id="imagen-horario" 
+                    src="" 
+                    alt="Horarios de atracciones El Rollo" 
+                    class="w-full h-auto block object-contain transition-opacity duration-300"
+                >
+            </div>
+
+            <!-- Barra de Acciones Rápidas (Ampliar / Descargar) -->
+            <div class="p-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2.5">
+                <button 
+                    id="btn-ampliar" 
+                    type="button"
+                    class="flex-1 inline-flex items-center justify-center gap-2 bg-sky-600 hover:bg-sky-700 active:bg-sky-800 text-white font-semibold text-sm py-3 px-4 rounded-2xl shadow-sm transition cursor-pointer"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zm0-11v6m-3-3h6"/>
+                    </svg>
+                    <span>Ampliar</span>
+                </button>
+
+                <a 
+                    id="btn-descargar" 
+                    href="#" 
+                    download="Horarios-El-Rollo.jpg"
+                    class="flex-1 inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-500 active:bg-amber-600 text-slate-900 font-bold text-sm py-3 px-4 rounded-2xl shadow-sm transition"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+                    </svg>
+                    <span>Guardar</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pie de Página Discreto con Selector de Prueba para Administrador -->
+    <footer class="w-full max-w-md mx-auto mt-6 pt-4 border-t border-white/15 text-center text-sky-100/80 text-xs">
+        <p class="mb-3">Desde 1955 · Morelos, México</p>
+        
+        <!-- Control de Vista Previa (Solo para pruebas) -->
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 bg-slate-950/30 backdrop-blur-sm px-3 py-2 rounded-2xl border border-white/10">
+            <label for="selector-dia-prueba" class="text-[11px] font-medium text-sky-200">
+                Vista previa:
+            </label>
+            <select 
+                id="selector-dia-prueba" 
+                class="bg-slate-900 text-white text-xs rounded-xl px-2.5 py-1.5 border border-white/20 focus:outline-none focus:border-amber-400"
+            >
+                <option value="auto">Automático (Hoy)</option>
+                <option value="1">Lunes (Entre semana)</option>
+                <option value="2">Martes (Entre semana)</option>
+                <option value="3">Miércoles (Entre semana)</option>
+                <option value="4">Jueves (Entre semana)</option>
+                <option value="5">Viernes (Entre semana)</option>
+                <option value="6">Sábado (Fin de semana)</option>
+                <option value="0">Domingo (Fin de semana)</option>
+            </select>
+        </div>
+    </footer>
+
+    <!-- Modal Pantalla Completa para Ampliar Imagen -->
+    <div 
+        id="modal-zoom" 
+        class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-sm flex flex-col items-center justify-center p-2 sm:p-4"
+        role="dialog" 
+        aria-modal="true"
+    >
+        <button 
+            id="btn-cerrar-modal" 
+            type="button"
+            class="absolute top-4 right-4 z-10 bg-white/15 hover:bg-white/25 text-white rounded-full p-3 backdrop-blur-md transition cursor-pointer"
+            aria-label="Cerrar vista ampliada"
+        >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+        </button>
+        <div class="w-full h-full overflow-auto flex items-center justify-center">
+            <img 
+                id="imagen-modal" 
+                src="" 
+                alt="Vista ampliada de horarios" 
+                class="max-w-full max-h-[90vh] rounded-2xl shadow-2xl object-contain"
+            >
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * CONFIGURACIÓN DE IMÁGENES POR DÍA DE LA SEMANA
+         * ============================================================================
+         * Aquí puedes asignar la ruta local o enlace directo de cada imagen.
+         * Por ejemplo, puedes usar la misma imagen de Lunes a Viernes para los días 1 a 5,
+         * y la de Sábado y Domingo para los días 6 y 0.
+         * 
+         * 0 = Domingo | 1 = Lunes | 2 = Martes | 3 = Miércoles | 4 = Jueves | 5 = Viernes | 6 = Sábado
+         */
+        const CONFIGURACION_DIAS = {
+            0: {
+                nombre: "Domingo",
+                etiqueta: "Sábado y Domingo",
+                rutaImagen: "imagenes/sabado-domingo.jpg",
+                nombreDescarga: "Horarios-El-Rollo-Domingo.jpg"
+            },
+            1: {
+                nombre: "Lunes",
+                etiqueta: "Lunes a Viernes",
+                rutaImagen: "imagenes/lunes-viernes.jpg",
+                nombreDescarga: "Horarios-El-Rollo-Lunes.jpg"
+            },
+            2: {
+                nombre: "Martes",
+                etiqueta: "Lunes a Viernes",
+                rutaImagen: "imagenes/lunes-viernes.jpg",
+                nombreDescarga: "Horarios-El-Rollo-Martes.jpg"
+            },
+            3: {
+                nombre: "Miércoles",
+                etiqueta: "Lunes a Viernes",
+                rutaImagen: "imagenes/lunes-viernes.jpg",
+                nombreDescarga: "Horarios-El-Rollo-Miercoles.jpg"
+            },
+            4: {
+                nombre: "Jueves",
+                etiqueta: "Lunes a Viernes",
+                rutaImagen: "imagenes/lunes-viernes.jpg",
+                nombreDescarga: "Horarios-El-Rollo-Jueves.jpg"
+            },
+            5: {
+                nombre: "Viernes",
+                etiqueta: "Lunes a Viernes",
+                rutaImagen: "imagenes/lunes-viernes.jpg",
+                nombreDescarga: "Horarios-El-Rollo-Viernes.jpg"
+            },
+            6: {
+                nombre: "Sábado",
+                etiqueta: "Sábado y Domingo",
+                rutaImagen: "imagenes/sabado-domingo.jpg",
+                nombreDescarga: "Horarios-El-Rollo-Sabado.jpg"
+            }
+        };
+
+        /**
+         * Genera una vista previa dinámica en Canvas si el archivo de imagen local
+         * aún no ha sido subido a la carpeta del servidor, evitando imágenes rotas.
+         */
+        function generarRespaldoVisual(infoDia) {
+            const canvas = document.createElement("canvas");
+            canvas.width = 720;
+            canvas.height = 1280;
+            const ctx = canvas.getContext("2d");
+
+            // Fondo degradado institucional azul
+            const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            grad.addColorStop(0, "#0284c7");
+            grad.addColorStop(0.35, "#0369a1");
+            grad.addColorStop(1, "#082f49");
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Marco interior azul marino
+            ctx.fillStyle = "#072540";
+            ctx.beginPath();
+            ctx.roundRect(45, 330, 630, 880, 28);
+            ctx.fill();
+
+            // Franja amarilla superior
+            ctx.fillStyle = "#facc15";
+            ctx.beginPath();
+            ctx.roundRect(45, 330, 630, 68, [28, 28, 0, 0]);
+            ctx.fill();
+
+            // Textos de encabezado
+            ctx.textAlign = "center";
+            ctx.fillStyle = "#facc15";
+            ctx.font = "800 54px Inter, sans-serif";
+            ctx.fillText("HORARIOS DE HOY", 360, 215);
+
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "700 34px Inter, sans-serif";
+            ctx.fillText(infoDia.etiqueta.toUpperCase(), 360, 270);
+
+            ctx.fillStyle = "#0f172a";
+            ctx.font = "800 26px Inter, sans-serif";
+            ctx.fillText("HORARIO DEL PARQUE • 09:00 AM A 06:00 PM", 360, 374);
+
+            // Aviso visual del archivo esperado
+            ctx.fillStyle = "#38bdf8";
+            ctx.font = "700 26px Inter, sans-serif";
+            ctx.fillText("VISTA PREVIA DE CONFIGURACIÓN", 360, 560);
+
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "600 24px Inter, sans-serif";
+            ctx.fillText(`Día detectado: ${infoDia.nombre}`, 360, 620);
+
+            ctx.fillStyle = "#fde047";
+            ctx.font = "700 22px monospace";
+            ctx.fillText(`Archivo esperado: ${infoDia.rutaImagen}`, 360, 680);
+
+            ctx.fillStyle = "#cbd5e1";
+            ctx.font = "400 20px Inter, sans-serif";
+            ctx.fillText("Coloca tu imagen en esa ruta y se mostrará", 360, 760);
+            ctx.fillText("automáticamente al escanear el código QR.", 360, 795);
+
+            return canvas.toDataURL("image/png");
+        }
+
+        /**
+         * Actualiza la interfaz según el índice del día (0 a 6)
+         */
+        function cargarHorarioPorDia(indiceDia) {
+            const infoDia = CONFIGURACION_DIAS[indiceDia] || CONFIGURACION_DIAS[0];
+            const imgElement = document.getElementById("imagen-horario");
+            const modalImgElement = document.getElementById("imagen-modal");
+            const tituloDia = document.getElementById("titulo-dia");
+            const subtituloFecha = document.getElementById("subtitulo-fecha");
+            const btnDescargar = document.getElementById("btn-descargar");
+
+            // Actualizar textos de cabecera
+            tituloDia.textContent = `Horarios · ${infoDia.nombre}`;
+            
+            const hoy = new Date();
+            const opcionesFecha = { day: "numeric", month: "long", year: "numeric" };
+            const fechaFormateada = hoy.toLocaleDateString("es-MX", opcionesFecha);
+            subtituloFecha.textContent = `${infoDia.etiqueta} • ${fechaFormateada}`;
+
+            // Configurar botón de descarga
+            btnDescargar.download = infoDia.nombreDescarga;
+
+            // Si falla la carga del archivo local (aún no subido), mostrar respaldo visual limpio
+            imgElement.onerror = function() {
+                this.onerror = null; // Evitar bucles infinitos
+                const respaldo = generarRespaldoVisual(infoDia);
+                this.src = respaldo;
+                modalImgElement.src = respaldo;
+                btnDescargar.href = respaldo;
+            };
+
+            // Intentar cargar la imagen configurada
+            imgElement.src = infoDia.rutaImagen;
+            modalImgElement.src = infoDia.rutaImagen;
+            btnDescargar.href = infoDia.rutaImagen;
+        }
+
+        // Inicialización al cargar la página
+        document.addEventListener("DOMContentLoaded", () => {
+            const diaActual = new Date().getDay();
+            cargarHorarioPorDia(diaActual);
+
+            // Eventos del selector de vista previa para administrador
+            const selectorPrueba = document.getElementById("selector-dia-prueba");
+            selectorPrueba.addEventListener("change", (e) => {
+                const valor = e.target.value;
+                if (valor === "auto") {
+                    cargarHorarioPorDia(new Date().getDay());
+                } else {
+                    cargarHorarioPorDia(parseInt(valor, 10));
+                }
+            });
+
+            // Eventos del modal de ampliación
+            const modal = document.getElementById("modal-zoom");
+            const btnAmpliar = document.getElementById("btn-ampliar");
+            const btnCerrar = document.getElementById("btn-cerrar-modal");
+
+            btnAmpliar.addEventListener("click", () => {
+                modal.classList.remove("hidden");
+                document.body.style.overflow = "hidden";
+            });
+
+            const cerrarModal = () => {
+                modal.classList.add("hidden");
+                document.body.style.overflow = "";
+            };
+
+            btnCerrar.addEventListener("click", cerrarModal);
+            modal.addEventListener("click", (e) => {
+                if (e.target === modal) cerrarModal();
+            });
+        });
+    </script>
+</body>
+</html>
